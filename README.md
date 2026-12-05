@@ -1,17 +1,34 @@
 # evil-mcp
 
 Connect your AI client to **EVIL**, Cornell Electric Vehicles' telemetry database
-(runs, turns, laps, straights, energy, NAS recordings), so you can ask about the
-car in plain English from Claude Code, Codex or Cursor.
+(runs, turns, laps, straights, energy, recordings), and to the **team's docs and repos**
+(Confluence, Google Drive, GitHub), so you can ask about the car and the team in plain
+English from Claude Code, Codex or Cursor.
 
-> You must be on the CEV Tailscale network. The curated server is at
-> `https://cev-mcp.tail4ccb95.ts.net/mcp` (the NUC, `cev-nuc`) and the raw-SQL server at
-> `https://cev-mcp-raw.tail4ccb95.ts.net/mcp`. Both are read-only.
+> Part of the EVIL system. The map of all the repos is in the [evil README](https://github.com/cornellev/evil#repos).
 
-## Just want a browser?
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/servers-dark.svg">
+  <img alt="Your AI tool connects to three servers: evil, evil-raw and cev-knowledge" src="docs/diagrams/servers-light.svg">
+</picture>
+</p>
 
-Open **https://cev-evil.tail4ccb95.ts.net** (EVIL-UI). Data browser plus a chat panel. No
-setup.
+| Server | URL | Tools |
+|---|---|---|
+| `evil` | `https://cev-mcp.tail4ccb95.ts.net/mcp` | `list_runs` `list_laps` `list_turns` `list_straights` `list_track_segments` `get_turn` `get_straight` `compare_laps` `compare_turn_instances` `get_live_status` `get_live_window` `list_recordings` `describe_recording` `find_nas_files` `read_only_sql` |
+| `evil-raw` | `https://cev-mcp-raw.tail4ccb95.ts.net/mcp` | `query_recording_sql` `recording_schema` `catalog_sql` |
+| `cev-knowledge` | `https://cev-knowledge.tail4ccb95.ts.net/mcp` | `search_team_knowledge` `get_document` `knowledge_sql` `repo_activity` `repo_changes` `search_code` |
+
+All three are read-only.
+
+> You must be on the CEV Tailscale network (the servers run on the NUC, `cev-nuc`).
+
+## Just want to ask something?
+
+No setup needed:
+- **Browser:** open **https://cev-evil.tail4ccb95.ts.net** (evil-ui), a data browser plus a chat panel.
+- **Discord:** @ the **evil** bot, or use `/evil`.
 
 ## Fastest setup: one command
 
@@ -102,6 +119,7 @@ or append `AGENTS.md` into your own project, or into `~/.codex/AGENTS.md`.
 - "What recordings do we have from last weekend, and which ones didn't parse?"
 - "(raw) What topics are in that bag, and how many messages on each?"
 - "(docs) Where are the joulemeter specs?" / "How do I set up Tailscale on a new laptop?"
+- "(repos) What changed in the evil repo this week?" / "Where is the lap detection code?"
 
 ## Troubleshooting
 
@@ -119,12 +137,11 @@ or append `AGENTS.md` into your own project, or into `~/.codex/AGENTS.md`.
 - `evil-raw` is a separate server on purpose: it gives free-form SQL over stored files, so it
   is kept off the port the web UI and the in-app assistant use. Everything that comes back
   from a recording file is untrusted data (the guidance in `AGENTS.md` says so).
-- Verified against a real server: the endpoint and the original nine tools respond. The
-  Claude Code setup is tested by the author. The Codex and Cursor configs follow
-  those clients' current documentation but have not been run end to end; fix the
-  file and open a PR if one is off.
-- `cev-knowledge` (`:8768`) searches the team's Confluence `cev` space, already filtered on the NUC:
-  no restricted or `no-tern` pages, no passwords (pages that hold them come back as links only).
+- The Claude Code setup is tested end to end. The Codex and Cursor configs follow
+  those clients' documentation; fix the file and open a PR if one is off.
+- `cev-knowledge` (`:8768`) searches the team's Confluence `cev` space (pages and attachments), the
+  team's shared Google Drive and the `cornellev` GitHub repos, already filtered on the NUC: no
+  restricted or `no-tern` pages, no passwords (pages and files that hold them come back as links only).
 - Only the read ports (`:8765` curated, `:8767` raw SQL, `:8768` team docs) are wired up here. EVIL's
   separate upload port is not part of this repo.
 - Guidance lives once, in `AGENTS.md`. After editing it, run
@@ -132,3 +149,7 @@ or append `AGENTS.md` into your own project, or into `~/.codex/AGENTS.md`.
   (`scripts/sync-skill.sh --check` fails if they have drifted). Then commit and tell
   the team to run `git pull && ./install.sh`. Server-side tool changes need no
   announcement beyond "restart your client".
+
+---
+
+<sub>Diagrams: the `.mmd` sources in `docs/diagrams/` are rendered with [beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid). After editing one: `cd docs/diagrams && npm install && npm run render`.</sub>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640.4939999999999 240.5" width="640.4939999999999" height="240.5" style="--bg:#FFFFFF;--fg:#2E3338;--line:#B5BAC1;--accent:#7C3AED;--muted:#5C5E66;--surface:#F7F7F9;--border:#E3E5E8">
+<style>
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="you" data-to="evil" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="310.9845,87.80000000000001 310.9845,111.80000000000001 112.4025,111.80000000000001 112.4025,135.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="you" data-to="raw" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="310.9845,87.80000000000001 310.9845,111.80000000000001 310.9845,111.80000000000001 310.9845,135.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="you" data-to="know" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="310.9845,87.80000000000001 310.9845,111.80000000000001 518.829,111.80000000000001 518.829,135.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="you" data-label="&lt;b&gt;Your AI tool&lt;/b&gt;
+Claude Code, Codex or Cursor" data-shape="rounded">
+  <rect x="190.3485" y="34" width="241.272" height="53.800000000000004" rx="10" ry="10" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="310.9845" y="60.900000000000006" text-anchor="middle" font-size="13" font-weight="400" fill="var(--_text)"><tspan x="310.9845" dy="-3.9000000000000012"><tspan font-weight="600">Your AI tool</tspan></tspan><tspan x="310.9845" dy="16.900000000000002">Claude Code, Codex or Cursor</tspan></text>
+</g>
+<g class="node" data-id="evil" data-label="&lt;b&gt;evil&lt;/b&gt;
+car data: runs, laps,
+turns, energy" data-shape="rounded">
+  <rect x="24" y="135.8" width="176.805" height="70.7" rx="10" ry="10" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="112.4025" y="171.15" text-anchor="middle" font-size="13" font-weight="400" fill="var(--_text)"><tspan x="112.4025" dy="-12.350000000000001"><tspan font-weight="600">evil</tspan></tspan><tspan x="112.4025" dy="16.900000000000002">car data: runs, laps,</tspan><tspan x="112.4025" dy="16.900000000000002">turns, energy</tspan></text>
+</g>
+<g class="node" data-id="raw" data-label="&lt;b&gt;evil-raw&lt;/b&gt;
+SQL on the original
+recording files" data-shape="rounded">
+  <rect x="224.805" y="135.8" width="172.359" height="70.7" rx="10" ry="10" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="310.9845" y="171.15" text-anchor="middle" font-size="13" font-weight="400" fill="var(--_text)"><tspan x="310.9845" dy="-12.350000000000001"><tspan font-weight="600">evil-raw</tspan></tspan><tspan x="310.9845" dy="16.900000000000002">SQL on the original</tspan><tspan x="310.9845" dy="16.900000000000002">recording files</tspan></text>
+</g>
+<g class="node" data-id="know" data-label="&lt;b&gt;cev-knowledge&lt;/b&gt;
+team docs: Confluence,
+Drive, GitHub" data-shape="rounded">
+  <rect x="421.164" y="135.8" width="195.32999999999998" height="70.7" rx="10" ry="10" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="518.829" y="171.15" text-anchor="middle" font-size="13" font-weight="400" fill="var(--_text)"><tspan x="518.829" dy="-12.350000000000001"><tspan font-weight="600">cev-knowledge</tspan></tspan><tspan x="518.829" dy="16.900000000000002">team docs: Confluence,</tspan><tspan x="518.829" dy="16.900000000000002">Drive, GitHub</tspan></text>
+</g>
+</svg>
